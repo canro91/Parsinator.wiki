@@ -4,7 +4,7 @@ Parsinator turns structured and unstructured text into a header-detail represent
 
 ## Why?
 
-One day, you are asked to write a piece of software to extract relevant information from a text-based pdf file to later process it in your main software. You have to finish it by the end of the week. And, support pdf files with different layouts. Voilà, here you have Parsinator. You can read more about Parsinator motivation [here](https://canro91.github.io/2019/03/08/ATaleOfAPdfParser/)
+One day, you are asked to write a piece of software to extract relevant information from a text-based pdf file to later process it in your main software. You have to finish it by the end of the week. And, support pdf files with different layouts. By the way, you're behind the schedule. Et voilà! Here you have Parsinator. You can read more about Parsinator motivation in [A Tale of a Pdf Parser](https://canro91.github.io/2019/03/08/ATaleOfAPdfParser/)
 
 ## Getting Started
 
@@ -12,8 +12,8 @@ One day, you are asked to write a piece of software to extract relevant informat
 
 Parsinator uses three type of entities:
 
-* Skipper: It removes chunks of text from the text to parse
-* Parser: It captures text based on a pattern
+* Skipper: It removes chunks of text from the text to parse. For example, legal notices, header and footer from an invoice.
+* Parser: It captures text based on a pattern. For example, capture the first match of a regular expression from the input text or at a given line.
 * Transformation: It reduces lines spawning multiples pages into a single stream of text.
 
 Remember you can roll your own entities!
@@ -37,6 +37,7 @@ Skippers are applied in every page of the input text. These are Parsinator's ski
 Parsers can be applied once per page or line, or multiple times per each of the lines spawning multiple pages. These are Parsinator's parsers:
 
 * AndThen
+* Concatenate
 * IfThen
 * Not
 * OrElse
@@ -51,6 +52,7 @@ Parsers can be applied once per page or line, or multiple times per each of the 
 * ParseFromRegex
 * ParseFromRegexToLastRegex
 * ParseFromRegexToRegex
+* ParseFromSplitting
 * ParseFromValue
 * Required
 * Validate
